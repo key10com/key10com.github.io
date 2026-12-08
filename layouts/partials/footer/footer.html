@@ -1,0 +1,53 @@
+<div id="footer">
+    <div class="container">
+        <div class="row">
+            {{- if gt (len .Site.Params.footer.links) 0 }}
+                {{- $link_cols := div (cond .Site.Params.footer.contact_form.enabled 6 12) (len .Site.Params.footer.links) }}
+                {{- range .Site.Params.footer.links }}
+                <section class="col-{{ $link_cols }} col-6-narrower col-12-mobilep">
+                    <h3>{{ .header }}</h3>
+                    <ul class="links">
+                        {{- range .links }}
+                            {{- if .pageref -}}
+                                <li><a href="{{ (site.GetPage .pageref).Permalink }}">{{ .title }}</a>
+                            {{- else -}}
+                                <li><a href="{{ .url }}">{{ .title }}</a>
+                            {{- end -}}
+                        {{- end }}
+                    </ul>
+                </section>
+                {{- end }}
+            {{ end }}
+
+            {{- if .Site.Params.footer.contact_form.enabled }}
+                {{- partial "footer/contact.html" .Site.Params.footer.contact_form }}
+            {{- end }}
+        </div>
+    </div>
+
+    <ul class="icons">
+    {{- range .Site.Params.social }}
+        <li><a href="{{ .url }}" class="{{ if .icon }}icon brands {{ .icon  }}{{ end }}" aria-label="{{ .title }}">
+            <span class="label">{{ .title }}</span>
+        </a>
+    {{- end }}
+    </ul>
+
+    <div class="copyright">
+        <ul class="menu">
+            {{ if .Site.Copyright }}
+                <li>{{ replace .Site.Copyright "{currentYear}" now.Year }}
+            {{ end }}
+        </ul>
+    </div>
+
+    <!-- 备案信息 -->
+    {{ with .Site.Params.beian }}
+    <div style="text-align:center;font-size:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,0.1);margin-top:16px;opacity:0.8;">
+        {{ with .icp }}<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">{{ . }}</a>{{ end }}
+        {{ if .gongan }}&nbsp;|&nbsp;<a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><img src="/images/gongan.png" alt="公安备案" style="height:14px;vertical-align:middle;margin-right:4px;" />{{ .gongan }}</a>{{ end }}
+    </div>
+    {{ end }}
+</div>
+
+</div>

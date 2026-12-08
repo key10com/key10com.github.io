@@ -1,0 +1,190 @@
+/* 强制导航透明，覆盖 Arcana 默认黑底 */
+header, header #nav, header #nav ul, header #nav li, 
+#navPanel, #navPanel .link, #navPanel .link a,
+nav, nav ul {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* 导航文字保持白色（适配绿色背景） */
+header #nav a, #navPanel .link a {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+/* 移动端右上角按钮/面板兜底 */
+#navToggle, #navToggle * {
+    background: transparent !important;
+}
+/* 分页横排 + Arcana 绿边风格 */
+.pagination {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 1.5rem 0 !important;
+}
+
+.pagination .page-item,
+.pagination li {
+  display: inline-flex !important;
+  margin: 0 !important;
+}
+
+.pagination .page-link,
+.pagination a {
+  display: inline-block !important;
+  padding: 0.4rem 0.85rem !important;
+  border: 1px solid #4ACAA8 !important;
+  border-radius: 4px !important;
+  color: #4ACAA8 !important;
+  background: transparent !important;
+  text-decoration: none !important;
+  transition: all 0.2s;
+}
+
+.pagination .page-link:hover,
+.pagination a:hover {
+  background: #4ACAA8 !important;
+  color: #fff !important;
+}
+
+.pagination .active .page-link,
+.pagination .page-item.active a {
+  background: #4ACAA8 !important;
+  color: #fff !important;
+  border-color: #4ACAA8 !important;
+}
+/* ━━━ 文章正文排版 ━━━ */
+
+/* 正文段落 */
+.post .inner p,
+article p,
+.content p {
+  line-height: 1.8 !important;
+  margin-bottom: 1.2rem !important;
+  text-align: justify !important;
+  text-justify: inter-ideograph !important;
+}
+
+/* 首行缩进 */
+.post .inner p,
+article p,
+.content p {
+  text-indent: 2em;
+}
+
+/* 第一段不缩进 */
+.post .inner p:first-of-type,
+article p:first-of-type,
+.content p:first-of-type {
+  text-indent: 0 !important;
+}
+
+/* 小标题 */
+.post .inner h3,
+.post .inner h4,
+article h3,
+article h4 {
+  margin-top: 2rem !important;
+  margin-bottom: 1rem !important;
+  font-weight: 600 !important;
+  color: #333 !important;
+}
+
+/* 引用块 */
+.post .inner blockquote,
+article blockquote {
+  border-left: 4px solid #4ACAA8 !important;
+  padding: 1rem 1.5rem !important;
+  margin: 1.5rem 0 !important;
+  background: #f9f9f9 !important;
+  color: #555 !important;
+  font-style: italic !important;
+}
+
+/* 代码块 */
+.post .inner pre,
+article pre {
+  background: #2d2d2d !important;
+  color: #f8f8f2 !important;
+  padding: 1.2rem !important;
+  border-radius: 6px !important;
+  overflow-x: auto !important;
+  margin: 1.5rem 0 !important;
+}
+
+/* 行内代码 */
+.post .inner code,
+article code {
+  background: #f4f4f4 !important;
+  padding: 0.2rem 0.4rem !important;
+  border-radius: 3px !important;
+  font-size: 0.9em !important;
+}
+
+/* 图片 */
+.post .inner img,
+article img {
+  display: block !important;
+  max-width: 100% !important;
+  margin: 1.5rem auto !important;
+  border-radius: 4px !important;
+}
+
+/* 列表 */
+.post .inner ul,
+.post .inner ol,
+article ul,
+article ol {
+  margin-bottom: 1.2rem !important;
+  padding-left: 1.5rem !important;
+  line-height: 1.8 !important;
+}
+
+/* 分割线 */
+.post .inner hr,
+article hr {
+  border: none !important;
+  border-top: 1px solid #eee !important;
+  margin: 2rem 0 !important;
+}
+
+/* 列表页卡片摘要 */
+.box.post .inner p {
+  line-height: 1.7 !important;
+  color: #444 !important;
+}
+
+/* 继续阅读链接 */
+.read-more a {
+  color: #0066cc !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+.read-more a:hover {
+  text-decoration: underline !important;
+}
+/* 详情页正文首行缩进，和列表摘要视觉对齐 */
+.col-8 p,
+.content p,
+article p {
+  text-indent: 2em;
+  margin-bottom: 1.2em;
+}
+
+/* 引用、列表、标题不缩进 */
+.col-8 blockquote p,
+.col-8 li,
+.col-8 h1, .col-8 h2, .col-8 h3,
+.content blockquote p,
+.content li {
+  text-indent: 0;
+}

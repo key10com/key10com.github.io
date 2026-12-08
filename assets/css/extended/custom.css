@@ -1,0 +1,132 @@
+
+
+.header {
+  background: #151617;
+  padding: 12px 20px;
+  border-bottom: 1px solid #333;
+}
+.header__title a {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.menu__list { gap: 18px; }
+.menu__link { color: #ccc; font-size: 0.95rem; }
+.menu__link:hover { color: #fff; }
+
+.footer {
+  margin-top: 40px;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--secondary);
+}
+.footer-contact a { color: var(--primary); text-decoration: none; }
+
+.post-entry {
+  border: none;
+  box-shadow: none;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+
+/* ━━━ 文章正文排版 ━━━ */
+
+/* 文章详情页：所有段落 */
+article p {
+  line-height: 1.8 !important;
+  margin-bottom: 1.2rem !important;
+  text-align: justify !important;
+  text-justify: inter-ideograph !important;
+  text-indent: 2em !important;
+}
+
+/* 文章 header 里的描述段落不缩进 */
+article header p {
+  text-indent: 0 !important;
+  color: #666 !important;
+  font-size: 0.9rem !important;
+}
+
+/* 第一段正文也不缩进 */
+article > p:first-of-type {
+  text-indent: 0 !important;
+}
+
+/* 文章标题 */
+article h2 {
+  margin-bottom: 0.5rem !important;
+  font-weight: 600 !important;
+  color: #333 !important;
+}
+
+/* 引用（如果以后用 > 写） */
+article blockquote {
+  border-left: 4px solid #4ACAA8 !important;
+  padding: 1rem 1.5rem !important;
+  margin: 1.5rem 0 !important;
+  background: #f9f9f9 !important;
+  color: #555 !important;
+  font-style: italic !important;
+}
+
+/* 代码块 */
+article pre {
+  background: #2d2d2d !important;
+  color: #f8f8f2 !important;
+  padding: 1.2rem !important;
+  border-radius: 6px !important;
+  overflow-x: auto !important;
+  margin: 1.5rem 0 !important;
+}
+
+article code {
+  background: #f4f4f4 !important;
+  padding: 0.2rem 0.4rem !important;
+  border-radius: 3px !important;
+  font-size: 0.9em !important;
+}
+
+/* 图片 */
+article img {
+  display: block !important;
+  max-width: 100% !important;
+  margin: 1.5rem auto !important;
+  border-radius: 4px !important;
+}
+
+/* 列表 */
+article ul,
+article ol {
+  margin-bottom: 1.2rem !important;
+  padding-left: 1.5rem !important;
+  line-height: 1.8 !important;
+}
+
+/* 分割线 */
+article hr {
+  border: none !important;
+  border-top: 1px solid #eee !important;
+  margin: 2rem 0 !important;
+}
+
+/* 标签 */
+article ul.tags {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0.5rem 0 1rem 0 !important;
+}
+
+article ul.tags li {
+  display: inline-block !important;
+  margin-right: 0.5rem !important;
+}
+
+article ul.tags a {
+  color: #4ACAA8 !important;
+  font-size: 0.8rem !important;
+  text-decoration: none !important;
+}
+
+

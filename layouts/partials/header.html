@@ -1,0 +1,42 @@
+<div id="header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:1.8em 2em;min-height:90px;line-height:1.4;background:#4ACAA8;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+    {{ if hugo.IsMultilingual }}
+        {{- partial "languages.html" . }}
+    {{- end -}}
+
+    <div id="logo-wrapper" style="flex-shrink:0;display:flex;align-items:center;height:100%;">
+        <h1 style="margin:0;padding:0;line-height:1.2;transform:translateY(2px);">
+            <a href="{{ .Site.BaseURL }}" id="logo" style="text-decoration:none;font-size:1.4em;font-weight:700;color:#fff;display:inline-block;vertical-align:middle;">
+                    {{- if hugo.Data.globalheader.image }}
+                    <img src="{{ hugo.Data.globalheader.image | relURL }}" alt="{{ hugo.Data.globalheader.image_alt }}" style="height:40px;vertical-align:middle;" />
+                {{- end }}
+                {{ with hugo.Data.globalheader.title }}{{ . | markdownify }}{{ else }}{{ .Site.Title }}{{ end }}
+            </a>
+        </h1>
+    </div>
+
+    <nav id="nav" style="flex-shrink:0;">
+        <ul style="display:flex;gap:1.8em;list-style:none;margin:0;padding:0;align-items:center;">
+            {{- range .Site.Menus.main }}
+                <li class="{{ if or ($.Page.IsMenuCurrent "main" .) ($.Page.HasMenuCurrent "main" .) }}current{{ end }}" style="display:inline-block;">
+                    <a href="{{ .URL | default "#" }}" style="text-decoration:none;color:#fff;font-weight:500;font-size:0.95em;opacity:0.9;transition:opacity 0.2s;">{{ .Name }}</a>
+                    {{- if .HasChildren -}}
+                    <ul style="position:absolute;display:none;background:#3bb89a;box-shadow:0 4px 12px rgba(0,0,0,0.2);padding:0.5em 0;min-width:160px;z-index:100;border-radius:0 0 6px 6px;">
+                        {{- range .Children }}
+                        <li class="{{ if or ($.Page.IsMenuCurrent "main" .) ($.Page.HasMenuCurrent "main" .) }}current{{ end }}" style="display:block;padding:0.5em 1.2em;">
+                            <a href="{{ .URL | default "#" }}" style="color:#fff;text-decoration:none;font-size:0.9em;opacity:0.9;">{{ .Name }}</a>
+                            {{- if .HasChildren -}}
+                            <ul style="position:absolute;left:100%;top:0;display:none;background:#3bb89a;padding:0.5em 0;min-width:160px;border-radius:6px;">
+                                {{- range .Children }}
+                                <li class="{{ if or ($.Page.IsMenuCurrent "main" .) ($.Page.HasMenuCurrent "main" .) }}current{{ end }}" style="padding:0.5em 1.2em;">
+                                    <a href="{{ .URL | default "#" }}">{{ .Name }}</a>
+                                {{- end }}
+                            </ul>
+                            {{- end -}}
+                        {{- end }}
+                    </ul>
+                    {{- end -}}
+            {{- end }}
+        </ul>
+    </nav>
+</div>
+<link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">

@@ -1,0 +1,15 @@
+{{ if gt .Paginator.TotalPages 1 }}
+<nav class="pagination-wrapper" style="width:100%;clear:both;margin:2rem 0;text-align:center;">
+  <ul class="pagination" style="display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0.5rem;padding:0;list-style:none;margin:0;">
+    {{ if .Paginator.HasPrev }}
+    <li style="display:inline-flex;"><a href="{{ .Paginator.Prev.URL }}" style="padding:0.5rem 0.8rem;border:1px solid #eee;border-radius:4px;text-decoration:none;color:#4ACAA8;">&laquo; 上一页</a></li>
+    {{ end }}
+    {{ range .Paginator.Pagers }}
+    <li style="display:inline-flex;"><a href="{{ .URL }}" style="padding:0.5rem 0.8rem;border:1px solid #eee;border-radius:4px;text-decoration:none;color:#4ACAA8;{{ if eq . .Paginator }}background:#4ACAA8;color:#fff;{{ end }}">{{ .PageNumber }}</a></li>
+    {{ end }}
+    {{ if .Paginator.HasNext }}
+    <li style="display:inline-flex;"><a href="{{ .Paginator.Next.URL }}" style="padding:0.5rem 0.8rem;border:1px solid #eee;border-radius:4px;text-decoration:none;color:#4ACAA8;">下一页 &raquo;</a></li>
+    {{ end }}
+  </ul>
+</nav>
+{{ end }}

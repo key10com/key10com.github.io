@@ -1,0 +1,338 @@
+/* ============================================================
+   导航栏透明 + 文字白色
+   ============================================================ */
+#nav, #nav ul, nav, header nav {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+#nav a, header nav a {
+    color: #fff !important;
+    background: transparent !important;
+}
+
+#navPanel, #navPanel .link {
+    background-color: transparent !important;
+}
+
+#header {
+    padding: 1.8em 2em !important;
+    min-height: 90px !important;
+    line-height: 1.4 !important;
+    align-items: center !important;
+}
+
+#logo {
+    font-size: 1.4em !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    line-height: 1.2 !important;
+}
+
+#logo-wrapper h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+    line-height: 1.2 !important;
+}
+
+/* ============================================================
+   分页横排（保留你原来的样式）
+   ============================================================ */
+.my-pagin {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    margin: 2rem 0 1rem !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.my-pagin-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 2.2rem !important;
+    height: 2.2rem !important;
+    padding: 0 0.7rem !important;
+    border: 1px solid #4ACAA8 !important;
+    border-radius: 4px !important;
+    color: #4ACAA8 !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    font-size: 0.9rem !important;
+}
+
+.my-pagin-btn:hover {
+    background: #4ACAA8 !important;
+    color: #fff !important;
+}
+
+.my-pagin-active {
+    background: #4ACAA8 !important;
+    color: #fff !important;
+    font-weight: bold !important;
+}
+
+@media screen and (max-width: 736px) {
+    .my-pagin { gap: 0.3rem !important; flex-wrap: wrap !important; }
+    .my-pagin-btn {
+        min-width: 1.8rem !important;
+        height: 1.8rem !important;
+        padding: 0 0.5rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* ============================================================
+   列表页两栏 + 居中
+   ============================================================ */
+html body .row:not(.pagination-wrapper *) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    max-width: 1100px !important;
+    padding: 0 0.75rem !important;
+    width: 100% !important;
+}
+
+html body .col-6:not(.pagination li) {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    padding: 0 0.5rem !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+    html body .col-6:not(.pagination li) {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        padding: 0 0.35rem !important;
+    }
+}
+
+/* ============================================================
+   文章卡片样式
+   ============================================================ */
+html body .col-6 article {
+    display: block !important;
+    padding: 1.5rem !important;
+    border: 1px solid rgba(74,202,168,0.25) !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    margin-bottom: 1.5rem !important;
+    text-align: left !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+}
+
+html body .col-6 article:hover {
+    box-shadow: 0 4px 12px rgba(74,202,168,0.15) !important;
+}
+
+html body .col-6 article h3 {
+    margin-bottom: 0.5rem !important;
+    text-align: left !important;
+}
+
+html body .col-6 article h3 a {
+    color: #4ACAA8 !important;
+    text-decoration: none !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+}
+
+html body .col-6 article h3 a:hover {
+    color: #3bb89a !important;
+}
+
+html body .col-6 article .published,
+html body .col-6 article time {
+    color: #999 !important;
+    font-size: 0.85rem !important;
+    margin-bottom: 0.8rem !important;
+    display: block !important;
+    text-align: left !important;
+}
+
+html body .col-6 article p {
+    color: #555 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+}
+
+html body .col-6 article .tags {
+    text-align: left !important;
+}
+
+/* ============================================================
+   标题居中
+   ============================================================ */
+html body .container > header.major h2,
+html body .container > h2,
+html body header.major h2 {
+    display: block !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin: 0 auto 1rem !important;
+}
+
+/* ============================================================
+   分页横排居中
+   ============================================================ */
+html body .pagination-wrapper ul.pagination,
+html body .pagination {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 1.5rem 0 !important;
+}
+
+html body .pagination-wrapper ul.pagination li,
+html body .pagination li {
+    display: inline-flex !important;
+    padding: 0 0.25rem !important;
+}
+
+html body .pagination-wrapper ul.pagination li a {
+    display: block !important;
+    padding: 0.5rem 0.8rem !important;
+    border: 1px solid #eee !important;
+    border-radius: 4px !important;
+    text-decoration: none !important;
+    color: #4ACAA8 !important;
+    background: #fff !important;
+}
+
+html body .pagination-wrapper ul.pagination li a[aria-current="page"],
+html body .pagination-wrapper ul.pagination li.active a {
+    background: #4ACAA8 !important;
+    color: #fff !important;
+}
+
+/* ============================================================
+   文章正文排版（合并去重，完整一份）
+   ============================================================ */
+article p {
+    line-height: 1.8 !important;
+    margin-bottom: 1.2rem !important;
+    text-align: justify !important;
+    text-justify: inter-ideograph !important;
+    text-indent: 2em !important;
+}
+
+article header p {
+    text-indent: 0 !important;
+    color: #666 !important;
+    font-size: 0.9rem !important;
+}
+
+article > p:first-of-type {
+    text-indent: 0 !important;
+}
+
+article h2 {
+    margin-top: 2rem !important;
+    margin-bottom: 1rem !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+}
+
+article blockquote {
+    border-left: 4px solid #4ACAA8 !important;
+    padding: 1rem 1.5rem !important;
+    margin: 1.5rem 0 !important;
+    background: #f9f9f9 !important;
+    color: #555 !important;
+    font-style: italic !important;
+}
+
+article pre {
+    background: #2d2d2d !important;
+    color: #f8f8f2 !important;
+    padding: 1.2rem !important;
+    border-radius: 6px !important;
+    overflow-x: auto !important;
+    margin: 1.5rem 0 !important;
+}
+
+article code {
+    background: #f4f4f4 !important;
+    padding: 0.2rem 0.4rem !important;
+    border-radius: 3px !important;
+    font-size: 0.9em !important;
+}
+
+article img {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 1.5rem auto !important;
+    border-radius: 4px !important;
+}
+
+article ul,
+article ol {
+    margin-bottom: 1.2rem !important;
+    padding-left: 1.5rem !important;
+    line-height: 1.8 !important;
+}
+
+article hr {
+    border: none !important;
+    border-top: 1px solid #eee !important;
+    margin: 2rem 0 !important;
+}
+
+article ul.tags {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0.5rem 0 1rem 0 !important;
+}
+
+article ul.tags li {
+    display: inline-block !important;
+    margin-right: 0.5rem !important;
+}
+
+article ul.tags a {
+    color: #4ACAA8 !important;
+    font-size: 0.8rem !important;
+    text-decoration: none !important;
+}
+/* 替换文件末尾那三行为： */
+#content article p {
+  text-indent: 2em !important;
+  margin-bottom: 1.2em !important;
+}
+
+#content article blockquote p,
+#content article li {
+  text-indent: 0 !important;
+}
+
+.box.post .inner p {
+  text-indent: 0 !important;
+}
+
+.video-fluid {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem 0;
+}

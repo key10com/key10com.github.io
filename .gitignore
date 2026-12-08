@@ -1,0 +1,6 @@
+public/
+resources/
+node_modules/
+*.tar.gz*
+*.enc
+.DS_Store

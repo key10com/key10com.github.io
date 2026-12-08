@@ -1,0 +1,17 @@
+{{ $src := .Get "src" | default (.Get 0) }}
+{{ $poster := .Get "poster" }}
+{{ $class := .Get "class" | default "video-fluid" }}
+
+<video
+  class="{{ $class }}"
+  controls
+  preload="metadata"
+  playsinline
+  {{ if eq (.Get "autoplay") "true" }}autoplay{{ end }}
+  {{ if eq (.Get "loop") "true" }}loop{{ end }}
+  {{ if eq (.Get "muted") "true" }}muted{{ end }}
+  {{ with $poster }}poster="{{ $poster }}"{{ end }}
+>
+  <source src="{{ $src }}" type="video/mp4" />
+  你的浏览器不支持 HTML5 视频。
+</video>

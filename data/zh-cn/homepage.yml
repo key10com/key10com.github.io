@@ -1,0 +1,32 @@
+banner:
+  enable: false
+  image: "images/banner.jpg"
+  contents: "记录 · 复盘 · 提高"
+  button:
+    contents: "开始阅读"
+    url: "/post/"
+
+items:
+  - type: highlights
+    items_per_row: 3
+    items:
+    - title: "行为"
+      icon: fa-pencil-alt
+      content: "记录自己的行为，抉择。"
+    - title: "复盘"
+      icon: fa-wrench
+      content: "回顾思考自己做行为、抉择的理由、思路。"
+    - title: "思维"
+      icon: fa-paper-plane
+      content: "通过复盘提高自己的认知，为以后的行动作指导。"
+
+
+  - type: posts
+    content_type: post
+    max: 4
+
+  - type: cta
+    contents: "阅读全部->"
+    button:
+      contents: "开始阅读"
+      url: "/post/"
