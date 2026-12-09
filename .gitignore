@@ -4,3 +4,4 @@ node_modules/
 *.tar.gz*
 *.enc
 .DS_Store
+.hugo_build.lock
