@@ -15,16 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Init theme submodule
-        run: git submodule update --init --recursive themes/hugo-arcana
-      - uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.167.0'
-          extended: true
-      - run: hugo --minify
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
   deploy:
     needs: build
     runs-on: ubuntu-latest
