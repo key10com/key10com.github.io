@@ -1,6 +1,6 @@
 theme = "hugo-arcana"
 # This gets overridden when building for production
-baseURL = "https://key10.com"
+baseURL = "https://www.key10.com"
 
 DefaultContentLanguage = "zh-cn"
 title = "可视成长"
