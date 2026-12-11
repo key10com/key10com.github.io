@@ -102,7 +102,7 @@ enableGitInfo = false
 [Params.author]
   name = "getFocus"
   website = "key10.com"
-  email = "117230000@qq.com"
+  email = "@"
 
 
 # Any platform the built-in registry does not cover. "icon" is a CSS class,
@@ -178,8 +178,8 @@ enableGitInfo = false
     weight = 3
 
 [[menu.main]]
-    identifier = "思维"
-    name = "思维"
+    identifier = "心理摩擦"
+    name = "心理摩擦"
     pageRef = "/categories/思维/"
     weight = 4
 
