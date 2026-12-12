@@ -1,4 +1,4 @@
-name: Deploy Hugo site to Pages
+name: Build and deploy Hugo site
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -20,18 +20,49 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
 
-      - name: Install Hugo 0.167.0
+      - name: Setup Hugo
+        uses: actions/setup-hugo@v2
+        with:
+          hugo-version: "0.167.0"
+          extended: true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 防呆①：校验 front matter，坏文件会在这里就报出文件名，而不是构建到一半才炸
+      - name: Validate front matter
         run: |
-          curl -sSL https://github.com/gohugoio/hugo/releases/download/v0.167.0/hugo_extended_0.167.0_linux-amd64.tar.gz -o /tmp/h.tar.gz
-          sudo tar -xzf /tmp/h.tar.gz -C /usr/local/bin
-          hugo version
+          echo "==> 校验所有内容文件的 front matter"
+          hugo list all > /dev/null
+          echo "front matter 校验通过"
 
-      - name: Build
-        run: hugo --minify --gc
+          echo "==> 检查是否有未闭合的 YAML front matter"
+          fail=0
+          for f in content/post/*.md content/posts/*.md; do
+            [ -f "$f" ] || continue
+            head -1 "$f" | grep -q '^---[[:space:]]*$' || { echo "缺开头分隔符: $f"; fail=1; }
+            awk 'NR>1 && /^---[[:space:]]*$/{found=1; exit} END{if(!found){print "缺结尾分隔符: " FILENAME}}' "$f" || fail=1
+          done
+          if [ "$fail" = 1 ]; then
+            echo "::error::存在 front matter 未闭合的文件，请修复后重新推送"
+            exit 1
+          fi
+
+      # 你之前问的：每次构建直接打印文章数
+      - name: Count posts
+        run: |
+          echo "已发布文章数: $(hugo list published | tail -n +2 | wc -l)"
+          echo "全部内容(含草稿/未来/过期): $(hugo list all | tail -n +2 | wc -l)"
+
+      - name: Build site
+        run: hugo --minify --gc --logLevel info
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
@@ -44,4 +75,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
