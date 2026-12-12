@@ -168,19 +168,19 @@ enableGitInfo = false
 [[menu.main]]
     identifier = "行为"
     name = "行为"
-    pageRef = "/categories/行为/"
+    pageRef = "/categories/action/"
     weight = 2
 
 [[menu.main]]
     identifier = "复盘"
     name = "复盘"
-    pageRef = "/categories/复盘/"
+    pageRef = "/categories/renew/"
     weight = 3
 
 [[menu.main]]
     identifier = "心理摩擦"
     name = "心理摩擦"
-    pageRef = "/categories/心理摩擦/"
+    pageRef = "/categories/think/"
     weight = 4
 
 [outputs]
