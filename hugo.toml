@@ -180,7 +180,7 @@ enableGitInfo = false
 [[menu.main]]
     identifier = "心理摩擦"
     name = "心理摩擦"
-    pageRef = "/categories/思维/"
+    pageRef = "/categories/心理摩擦/"
     weight = 4
 
 [outputs]
