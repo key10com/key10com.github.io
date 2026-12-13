@@ -104,7 +104,7 @@ params:
   homeInfoParams:
     Title: "可视成长"
     ImageUrl: /images/avatar.png
-    Content: 可视成长。
+    Content: 复盘成。
     # moreText: "查看更多"   # text of the "view more" link on the home page
     # moreLink: "posts/"     # target of the "view more" link
 
