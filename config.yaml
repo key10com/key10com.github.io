@@ -46,25 +46,24 @@ languages:
       series: series
     menu:
       main:
-        - name: 所有文章
-          url: posts/
+        - identifier: 操作
+          name: 操作      
+          url: categories/操作/
           weight: 1
         - identifier: 复盘
           name: 复盘      
           url: categories/复盘/
           weight: 2
-        - name: 归档
-          url: archives/
-          weight: 3
-        - name: 分类
-          url: categories/
-          weight: 4
+        - identifier: 心理摩擦
+          name: 心理摩擦      
+          url: categories/心理摩擦/
+          weight: 3          
         - name: 搜索
           url: search/
-          weight: 5
+          weight: 4
         - name: 关于
           url: about/
-          weight: 6
+          weight: 5
 
 outputs:
   home:
@@ -103,9 +102,9 @@ params:
   languageCode: zh
 
   homeInfoParams:
-    Title: "可视成长"
+    Title: ""
     ImageUrl: /images/avatar.png
-    Content: 复盘成。
+    Content: 。
     # moreText: "查看更多"   # text of the "view more" link on the home page
     # moreLink: "posts/"     # target of the "view more" link
 
