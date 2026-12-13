@@ -46,9 +46,9 @@ languages:
       series: series
     menu:
       main:
-        - identifier: 操作
-          name: 操作      
-          url: categories/操作/
+        - identifier: 行为
+          name: 行为      
+          url: categories/行为/
           weight: 1
         - identifier: 复盘
           name: 复盘      
