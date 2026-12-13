@@ -1,8 +1,8 @@
 # PaperMod Starter — a ready-to-run Hugo site.
 # Site-specific values are placeholders; feature params are the ones consumed by
 # the layouts in this repo (see README).
-baseURL: "https://example.org/"
-title: PaperMod Starter
+baseURL: "https://www.key10.com/"
+title: 可视成长
 theme: [PaperMod, hugo-shortcode-gallery]
 
 enableInlineShortcodes: true
@@ -46,11 +46,11 @@ languages:
       series: series
     menu:
       main:
-        - name: 文章
+        - name: 所有文章
           url: posts/
           weight: 1
-        - name: 系列
-          url: series/
+        - name: 复盘
+          url: categories/renew/
           weight: 2
         - name: 归档
           url: archives/
@@ -74,7 +74,7 @@ outputs:
 params:
   env: production
   description: "PaperMod Starter — 开箱即用的 Hugo 站点，内置主页头像、左文右图列表等改造。"
-  author: "Your Name"
+  author: "key10.com"
   hideAuthor: true
 
   # Person for personal blogs, Organization for companies.
