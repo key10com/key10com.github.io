@@ -102,9 +102,9 @@ params:
   languageCode: zh
 
   homeInfoParams:
-    Title: "PaperMod Starter"
+    Title: "可视成长"
     ImageUrl: /images/avatar.png
-    Content: 一个基于 PaperMod 的开箱即用起始站点。
+    Content: 可视成长。
     # moreText: "查看更多"   # text of the "view more" link on the home page
     # moreLink: "posts/"     # target of the "view more" link
 
