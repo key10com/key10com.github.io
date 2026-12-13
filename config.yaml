@@ -101,13 +101,6 @@ params:
   hideSummary: false
   languageCode: zh
 
-  homeInfoParams:
-    Title: ""
-    ImageUrl:
-    Content: 
-    # moreText: "查看更多"   # text of the "view more" link on the home page
-    # moreLink: "posts/"     # target of the "view more" link
-
   socialIcons:
     - name: github
       title: GitHub
