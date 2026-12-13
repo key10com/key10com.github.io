@@ -6,6 +6,4 @@ ShowToc: false
 ShowBreadCrumbs: false
 ---
 
-这是一个 **PaperMod Starter** 示例站点。
-
-你可以直接修改 `config.yaml` 和 `content/` 来开始自己的博客。
+记录->复盘->提高。
