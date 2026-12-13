@@ -73,7 +73,7 @@ outputs:
 
 params:
   env: production
-  description: "PaperMod Starter — 开箱即用的 Hugo 站点，内置主页头像、左文右图列表等改造。"
+  description: "复盘操作，改进提高"
   author: "key10.com"
   hideAuthor: true
 
@@ -103,8 +103,8 @@ params:
 
   homeInfoParams:
     Title: ""
-    ImageUrl: /images/avatar.png
-    Content: 。
+    ImageUrl:
+    Content: 
     # moreText: "查看更多"   # text of the "view more" link on the home page
     # moreLink: "posts/"     # target of the "view more" link
 
