@@ -51,7 +51,7 @@ languages:
           weight: 1
         - identifier: 复盘
           name: 复盘      
-          url: categories/renew/
+          url: categories/复盘/
           weight: 2
         - name: 归档
           url: archives/
