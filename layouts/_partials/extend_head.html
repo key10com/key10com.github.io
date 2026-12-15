@@ -21,3 +21,41 @@
 <link rel="dns-prefetch" href="{{ $eh.walineHost }}">
 <link rel="dns-prefetch" href="https://unpkg.com">
 {{- end }}
+
+
+{{/* ===== 自定义 seo_title 支持（PaperMod 原生不读 seo_title） ===== */}}
+
+{{- $siteTitle := .Site.Title -}}
+{{- $seo := .Params.seo_title -}}
+{{- $isHome := .IsHome -}}
+
+{{/* 1) 计算目标标题：首页优先 seo_title，否则 标题 | 站点名 */}}
+{{- $target := "" -}}
+{{- if and $isHome $seo -}}
+  {{- $target = $seo -}}
+{{- else if $isHome -}}
+  {{- $target = $siteTitle -}}
+{{- else if .Title -}}
+  {{- $target = printf "%s | %s" .Title $siteTitle -}}
+{{- else -}}
+  {{- $target = $siteTitle -}}
+{{- end -}}
+
+{{/* 2) 无 JS 兜底：给 noscript 用户也能看到正确标题 */}}
+<noscript><title>{{ $target }}</title></noscript>
+
+{{/* 3) 主方案：加载即用 JS 把主题输出的 title 换掉 */}}
+<script>
+(function () {
+  var target = {{ $target | jsonify }};
+  if (document.title !== target) {
+    document.title = target;
+  }
+})();
+</script>
+
+{{/* 4) 同时给 OG / Twitter 卡片补上正确标题（社交分享用） */}}
+{{- with $target }}
+<meta property="og:title" content="{{ . }}">
+<meta name="twitter:title" content="{{ . }}">
+{{- end }}
