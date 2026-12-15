@@ -8,7 +8,14 @@
 {{- end }}
 
 {{- /* Title: separator changed to "-" (intent from blog, commit 981c5a96) */}}
-<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} - {{ end }}{{ end }}{{ site.Title }}</title>
+<title>
+  {{- if .IsHome }}
+    {{- with .Params.seo_title }}{{ . }}{{ else }}{{ .Site.Title }}{{ end -}}
+  {{- else }}
+    {{- .Title }} | {{ .Site.Title -}}
+  {{- end }}
+</title>
+<meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 
 {{- /* Meta */}}
 {{- if .IsHome }}
