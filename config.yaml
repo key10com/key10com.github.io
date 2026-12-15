@@ -3,7 +3,7 @@
 # the layouts in this repo (see README).
 baseURL: "https://www.key10.com/"
 title: "可视复盘"
-seotitle: "可视复盘222"
+seo_title: "可视复盘222"
 theme: [PaperMod, hugo-shortcode-gallery]
 
 enableInlineShortcodes: true
