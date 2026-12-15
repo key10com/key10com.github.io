@@ -9,12 +9,17 @@
 
 {{- /* Title: separator changed to "-" (intent from blog, commit 981c5a96) */}}
 <title>
-  {{- if .IsHome }}
-    {{- with .Params.seo_title }}{{ . }}{{ else }}{{ .Site.Title }}{{ end -}}
-  {{- else }}
-    {{- .Title }} | {{ .Site.Title -}}
-  {{- end }}
-</title>
+{{- $t := "" -}}
+{{- if and .IsHome .Params.seo_title -}}
+  {{- $t = .Params.seo_title -}}
+{{- else if .IsHome -}}
+  {{- $t = .Site.Title -}}
+{{- else if .Title -}}
+  {{- $t = printf "%s | %s" .Title .Site.Title -}}
+{{- else -}}
+  {{- $t = .Site.Title -}}
+{{- end -}}{{ $t }}</title>
+
 <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 
 {{- /* Meta */}}
