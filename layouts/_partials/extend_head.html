@@ -3,7 +3,7 @@
 {{/* ===== 自定义 seo_title 支持（PaperMod 原生不读 seo_title） ===== */}}
 
 {{- $siteTitle := .Site.Title -}}
-{{- $seo := .Params.seotitle -}}
+{{- $seo := .Params.seo_title -}}
 {{- $isHome := .IsHome -}}
 
 {{/* 1) 计算目标标题：首页优先 seo_title，否则 标题 | 站点名 */}}
