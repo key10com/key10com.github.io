@@ -3,7 +3,6 @@
 # the layouts in this repo (see README).
 baseURL: "https://www.key10.com/"
 title:"可视复盘"
-seo_title:"可视复盘|记录操作，复盘行为，提高认知"
 theme: [PaperMod, hugo-shortcode-gallery]
 
 enableInlineShortcodes: true
