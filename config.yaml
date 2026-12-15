@@ -30,8 +30,7 @@ minify:
 
 permalinks:
   page:
-    posts: /posts/:year/:month/:day/:contentbasename/
-
+    posts:  '/posts/:slug/'
 pagination:
   disableAliases: false
   pagerSize: 5
